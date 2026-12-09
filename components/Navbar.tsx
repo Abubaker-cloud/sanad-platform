@@ -9,6 +9,7 @@ const navigation = [
   { name: "المكتبة العلمية", href: "/library" },
   { name: "قصص القرآن", href: "/quran-stories" },
   { name: "قصص السنة", href: "/sunnah-stories" },
+  { name: "ساهم في تطوير سَنَد", href: "/feedback" },
 ];
 
 export default function Navbar() {
@@ -82,7 +83,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#e9e5d9] bg-white">
-
       <div className="relative mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
         {/* Logo */}
@@ -98,8 +98,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 text-sm md:flex">
-
+        <nav className="hidden items-center gap-6 text-sm md:flex">
           <Link
             href="/"
             className={
@@ -118,21 +117,20 @@ export default function Navbar() {
               className={
                 pathname.startsWith(item.href)
                   ? "font-bold text-[#145c45]"
-                  : "text-gray-600 transition hover:text-[#145c45]"
+                  : item.href === "/feedback"
+                    ? "font-semibold text-[#c5a66d] transition hover:text-[#145c45]"
+                    : "text-gray-600 transition hover:text-[#145c45]"
               }
             >
               {item.name}
             </Link>
           ))}
-
         </nav>
 
         {/* Account Circle + Mobile Menu */}
         <div className="flex items-center gap-3">
-
           {!authLoading && (
             <div className="relative">
-
               <button
                 type="button"
                 onClick={() => {
@@ -174,9 +172,7 @@ export default function Navbar() {
                   />
 
                   <div className="absolute left-0 top-full z-50 mt-3 w-56 overflow-hidden rounded-xl border border-[#e9e5d9] bg-white shadow-xl">
-
                     <div className="border-b border-gray-100 bg-[#f8f6ef] px-4 py-4">
-
                       <p className="font-bold text-[#145c45]">
                         {user ? "حسابي" : "مرحباً بك في سَنَد"}
                       </p>
@@ -184,12 +180,10 @@ export default function Navbar() {
                       <p className="mt-1 truncate text-xs text-gray-500">
                         {user?.email || "سجّل الدخول لمتابعة رحلتك"}
                       </p>
-
                     </div>
 
                     {user ? (
                       <div className="p-2">
-
                         <Link
                           href="/profile"
                           onClick={closeMenus}
@@ -197,6 +191,15 @@ export default function Navbar() {
                         >
                           <span>👤</span>
                           الملف الشخصي
+                        </Link>
+
+                        <Link
+                          href="/feedback"
+                          onClick={closeMenus}
+                          className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-gray-700 transition hover:bg-[#edf4ef] hover:text-[#145c45]"
+                        >
+                          <span>🌿</span>
+                          ساهم في تطوير سَنَد
                         </Link>
 
                         <button
@@ -210,11 +213,9 @@ export default function Navbar() {
                             ? "جارٍ تسجيل الخروج..."
                             : "تسجيل الخروج"}
                         </button>
-
                       </div>
                     ) : (
                       <div className="p-3">
-
                         <Link
                           href="/login"
                           onClick={closeMenus}
@@ -230,14 +231,11 @@ export default function Navbar() {
                         >
                           إنشاء حساب جديد
                         </Link>
-
                       </div>
                     )}
-
                   </div>
                 </>
               )}
-
             </div>
           )}
 
@@ -254,17 +252,13 @@ export default function Navbar() {
           >
             {isOpen ? "×" : "☰"}
           </button>
-
         </div>
-
       </div>
 
       {/* Mobile Navigation */}
       {isOpen && (
         <nav className="border-t border-[#e9e5d9] bg-white px-6 py-3 shadow-lg md:hidden">
-
           <div className="mx-auto flex max-w-7xl flex-col">
-
             <Link
               href="/"
               onClick={closeMenus}
@@ -285,18 +279,17 @@ export default function Navbar() {
                 className={`border-b border-gray-100 py-4 text-sm ${
                   pathname.startsWith(item.href)
                     ? "font-bold text-[#145c45]"
-                    : "text-gray-600"
+                    : item.href === "/feedback"
+                      ? "font-semibold text-[#c5a66d]"
+                      : "text-gray-600"
                 }`}
               >
                 {item.name}
               </Link>
             ))}
-
           </div>
-
         </nav>
       )}
-
     </header>
   );
 }
