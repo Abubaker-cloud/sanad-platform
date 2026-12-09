@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cairo, Amiri_Quran } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const cairo = Cairo({
@@ -27,7 +28,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={`${cairo.variable} ${amiriQuran.variable}`}>{children}</body>
+      <body className={`${cairo.variable} ${amiriQuran.variable}`}>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
